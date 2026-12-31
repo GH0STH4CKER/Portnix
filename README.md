@@ -37,6 +37,13 @@
 - **🎨 Customizable UI:** Includes **Dark**, **Midnight (pure black)**, **Light**, and **Follow Windows** themes, 5 accent colors, adjustable text sizes, system tray integration, and silent mode.
 
 ---
+## 🎥 Live Demo
+
+See Portnix's UI, live USB detection, and real-time file event logging in action:
+
+https://github.com/user-attachments/assets/f5a0923a-be4b-4fb4-93dc-8384358fd44f
+
+
 
 ## 📥 Download & Run
 
