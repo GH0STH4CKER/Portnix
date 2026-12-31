@@ -56,7 +56,7 @@ https://github.com/user-attachments/assets/f5a0923a-be4b-4fb4-93dc-8384358fd44f
 Make sure you have **Python 3** and **PyQt6** installed on Windows:
 
 ```bash
-git clone [https://github.com/GH0STH4CKER/Portnix.git](https://github.com/GH0STH4CKER/Portnix.git)
+git clone https://github.com/GH0STH4CKER/Portnix.git
 cd Portnix
 pip install PyQt6
 python Portnix.py
