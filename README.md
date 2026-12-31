@@ -1,78 +1,55 @@
-# <img src="assets/Portnix-logo.svg" alt="Portnix" width="96" align="left"> Portnix
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/b6c207d6-9764-4862-91cb-a22564c4a715" alt="Portnix Logo" width="260" />
+</p>
 
-**Know Your Devices. Protect Your Data.**
+<h1 align="center">🛡️ Portnix</h1>
 
-Portnix is a personal Windows USB security monitor built with Python and PyQt6. It records USB connections, scans removable drives, watches file activity, identifies likely copies on selected PC folders, and keeps a searchable local history.
+<p align="center">
+  <strong>Know Your Devices. Protect Your Data.</strong>
+</p>
 
-<br>
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Windows-0078D6?style=for-the-badge&logo=windows&logoColor=white" alt="Platform Windows" />
+  <img src="https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/UI-PyQt6-41CD52?style=for-the-badge&logo=qt&logoColor=white" alt="PyQt6" />
+  <img src="https://img.shields.io/badge/Version-1.2.0-3b9eff?style=for-the-badge" alt="Version 1.2.0" />
+  <img src="https://img.shields.io/badge/Storage-Local%20SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite" />
+</p>
 
-## Features
+---
 
-- Detect USB storage connections and removals with timestamps.
-- Identify devices by vendor, product, serial, volume serial, and drive letter.
-- Maintain trusted and unknown device status.
-- Scan removable drives and compare file snapshots between connections.
-- Watch live USB activity for created, modified, deleted, and renamed files.
-- Watch Desktop, Downloads, Documents, or custom PC folders for matching copies.
-- Detect matching files by name and size, with SHA-256 confirmation when practical.
-- View dashboards, device details, file activity, drive trees, and plug history.
-- Export drive trees and append events to monthly CSV logs.
-- Store all history in a local SQLite database with optional database backups.
-- Run in the system tray with optional password protection and Windows startup support.
-- Choose dark, midnight, or light themes and multiple accent colours.
+**Portnix** is a lightweight, single-file personal Windows security monitor built with **PyQt6**. It keeps track of every USB storage device connected to your PC, records file activity in real time, and alerts you when files appear to be copied from a USB drive to your computer—all **100% offline** with no accounts and no cloud.
 
-## Requirements
+> 🔒 **Read-Only & Safe:** Runs with normal user rights. Portnix only **reads** from USB drives—it never writes to them and never executes anything from them.
 
-- Windows 10 or Windows 11
-- Python 3.10 or newer
-- PyQt6
+---
 
-## Installation
+## ✨ Features
 
-```powershell
-git clone https://github.com/GH0STH4CKER/Portnix.git
+- **🔌 USB Plug-in & Removal Detection:** Instantly detects USB storage arrivals and removals using Windows `WM_DEVICECHANGE` broadcasts, capturing timestamps, vendor, product, serial number, volume label, filesystem, and capacity.
+- **🌳 Drive Tree Snapshots:** Records a complete folder/file tree of every connected USB drive (up to 300,000 entries) and highlights what was **added**, **removed**, or **changed** since the last time it was seen.
+- **👁️ Live File Activity Monitoring:** Watches connected USB drives in real time via `ReadDirectoryChangesW` (no polling) to log files written, modified, deleted, or renamed.
+- **🕵️ Copy-to-PC Detection:** Watches chosen PC folders (defaults to `Desktop`, `Downloads`, and `Documents`) and flags new files that match a file on a connected USB drive by name, size, and **SHA-256 hash**.
+- **✅ Device Trust Management:** Give USB devices friendly names and mark recognized drives as **Trusted** so unknown devices stand out immediately.
+- **🔐 Master Password Protection:** Optional salted PBKDF2-HMAC-SHA256 master password required to exit from the system tray (and optionally to reopen the window), complete with brute-force lockout and failed-attempt logging.
+- **📊 Permanent Local History & CSV Logs:** Stores everything in a local SQLite database and automatically appends events to monthly CSV log files (`portnix_activity_YYYY-MM.csv`) with spreadsheet formula-injection protection.
+- **⚠️ Unclean Exit Detection:** Uses a heartbeat check to log if Portnix was terminated via Task Manager, crashed, or lost power between sessions.
+- **🎨 Customizable UI:** Includes **Dark**, **Midnight (pure black)**, **Light**, and **Follow Windows** themes, 5 accent colors, adjustable text sizes, system tray integration, and silent mode.
+
+---
+
+## 📥 Download & Run
+
+### Option 1: Standalone Executable (Recommended)
+1. Go to the [Releases](https://github.com/GH0STH4CKER/Portnix/releases) page.
+2. Download **`Portnix.exe`**.
+3. Run it—no installation or Python required.
+
+### Option 2: Run from Source
+Make sure you have **Python 3** and **PyQt6** installed on Windows:
+
+```bash
+git clone [https://github.com/GH0STH4CKER/Portnix.git](https://github.com/GH0STH4CKER/Portnix.git)
 cd Portnix
-py -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+pip install PyQt6
 python Portnix.py
-```
-
-## Privacy and Storage
-
-Portnix is designed to run locally:
-
-- No accounts, cloud services, or network APIs are required.
-- USB files are read only; Portnix does not write to removable drives or execute their files.
-- Event history is stored in `%APPDATA%\Portnix\portnix.db`.
-- Monthly CSV logs are written under `%APPDATA%\Portnix\logs\` by default.
-- The log folder and watched PC folders can be changed from Settings.
-- Master-password authentication stores a salted PBKDF2-SHA256 hash, never the password itself.
-
-## How Copy Detection Works
-
-When a USB drive is indexed, Portnix builds an in-memory list of files by name and size. It also watches selected PC folders for changes. A PC file is reported as a likely USB copy only when:
-
-1. The file name and size match a file found on a connected USB drive.
-2. Its content can be SHA-256 verified and matches, or it is too large for hashing and remains a name-and-size match.
-
-## Application Pages
-
-| Page | Purpose |
-|---|---|
-| Dashboard | Monitoring status, connected devices, and recent activity |
-| USB Devices | Device inventory, connection history, and trusted status |
-| File Activity | USB file events and likely copy detections |
-| Drive Tree | Indexed file and folder tree for an attached device |
-| Plug History | Connection and removal log |
-| Settings | Appearance, notifications, password, logs, startup, and watched folders |
-| About | Version and application information |
-
-## Version
-
-Current source version: **1.2.0**
-
-## License
-
-No license has been declared for this repository yet.
