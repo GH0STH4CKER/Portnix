@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/b6c207d6-9764-4862-91cb-a22564c4a715" alt="Portnix Logo" width="260" />
+  <img src="https://github.com/user-attachments/assets/b6c207d6-9764-4862-91cb-a22564c4a715" alt="Portnix Logo" width="180" />
 </p>
 
 <h1 align="center">🛡️ Portnix</h1>
